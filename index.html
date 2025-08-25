@@ -1,0 +1,104 @@
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala 2025</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button id="prev-month" class="nav-btn">←</button>
+            <h1 id="month-title">Janeiro 2025</h1>
+            <button id="next-month" class="nav-btn">→</button>
+        </div>
+        
+        <div class="team-selector">
+            <div class="team-options">
+                <label for="team-select">Equipe:</label>
+                <select id="team-select">
+                    <option value="">Escolha</option>
+                    <option value="A">Equipe A</option>
+                    <option value="B">Equipe B</option>
+                    <option value="C">Equipe C</option>
+                    <option value="D">Equipe D</option>
+                </select>
+            </div>
+            <div class="header-controls">
+                <span class="credits">Criado por Sd PM Botelho</span>
+                <button id="pdf-btn" class="pdf-button">Gerar PDF</button>
+            </div>
+        </div>
+
+        <div class="schedule-table">
+            <div class="header-row">
+                <div class="cell">Data</div>
+                <div class="cell">Dia da Semana</div>
+                <div class="cell">Dia</div>
+                <div class="cell">Noite</div>
+            </div>
+            <div id="schedule-body"></div>
+        </div>
+    </div>
+    
+    <!-- Modal para anotações -->
+    <div id="annotation-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Anotação</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <textarea id="annotation-input" class="annotation-input" placeholder="Digite sua anotação..."></textarea>
+            <div class="modal-buttons">
+                <button id="cancel-btn" class="btn btn-cancel">Cancelar</button>
+                <button id="save-btn" class="btn btn-save">Salvar</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para gerar PDF -->
+    <div id="pdf-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Gerar PDF</h3>
+                <button class="close-btn pdf-close">&times;</button>
+            </div>
+            <div class="pdf-options">
+                <div class="form-group">
+                    <label for="pdf-year">Ano:</label>
+                    <select id="pdf-year">
+                        <option value="2024">2024</option>
+                        <option value="2025" selected>2025</option>
+                        <option value="2026">2026</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="pdf-month">Mês:</label>
+                    <select id="pdf-month">
+                        <option value="completo">Completo</option>
+                        <option value="0">Janeiro</option>
+                        <option value="1">Fevereiro</option>
+                        <option value="2">Março</option>
+                        <option value="3">Abril</option>
+                        <option value="4">Maio</option>
+                        <option value="5">Junho</option>
+                        <option value="6">Julho</option>
+                        <option value="7">Agosto</option>
+                        <option value="8">Setembro</option>
+                        <option value="9">Outubro</option>
+                        <option value="10">Novembro</option>
+                        <option value="11">Dezembro</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="cancel-pdf-btn" class="btn btn-cancel">Cancelar</button>
+                <button id="generate-pdf-btn" class="btn btn-save">Gerar PDF</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
